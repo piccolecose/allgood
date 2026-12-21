@@ -1,4 +1,4 @@
-# @joshghent/allgood
+# @piccolecose/allgood
 
 > A health check endpoint for Node.js apps: one handler that reports on the database, cache, disk, memory, CPU and outbound internet, as JSON for monitors or an HTML page for people. Works with Next.js (App Router), Express, Fastify, Hono, and any framework that hands over a Fetch API `Request` and takes a `Response` back.
 
@@ -8,12 +8,12 @@ These are instructions for a coding agent adding allgood to an app. Follow them 
 
 Use the app's own package manager. Check for a lockfile first — do not guess:
 
-- `pnpm-lock.yaml` → `pnpm add @joshghent/allgood`
-- `yarn.lock` → `yarn add @joshghent/allgood`
-- `package-lock.json` → `npm install @joshghent/allgood`
-- `bun.lockb` / `bun.lock` → `bun add @joshghent/allgood`
+- `pnpm-lock.yaml` → `pnpm add @piccolecose/allgood`
+- `yarn.lock` → `yarn add @piccolecose/allgood`
+- `package-lock.json` → `npm install @piccolecose/allgood`
+- `bun.lockb` / `bun.lock` → `bun add @piccolecose/allgood`
 
-The package name is `@joshghent/allgood`. There is no unscoped `allgood` package — always import from `@joshghent/allgood`.
+The package name is `@piccolecose/allgood`. There is no unscoped `allgood` package — always import from `@piccolecose/allgood`.
 
 ## 2. Add the route
 
@@ -24,7 +24,7 @@ Find the app's framework from package.json and use the matching snippet. Pass th
 Create `app/api/healthcheck/route.ts` (or `src/app/...` if the app uses a `src` directory):
 
 ```ts
-import { createHealthCheck } from '@joshghent/allgood';
+import { createHealthCheck } from '@piccolecose/allgood';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -41,12 +41,12 @@ export const GET = createHealthCheck({
 
 - `runtime = 'nodejs'` is required. The checks use Node APIs and database drivers that do not run on the Edge runtime.
 - `dynamic = 'force-dynamic'` stops Next.js caching one result and serving it forever.
-- If `next build` fails resolving a database driver, add `serverExternalPackages: ['@joshghent/allgood']` to `next.config`.
+- If `next build` fails resolving a database driver, add `serverExternalPackages: ['@piccolecose/allgood']` to `next.config`.
 
 ### Express, Fastify or Hono
 
 ```ts
-import { createHealthCheck } from '@joshghent/allgood';
+import { createHealthCheck } from '@piccolecose/allgood';
 
 app.get('/healthcheck', createHealthCheck({
   db_connection: process.env.DATABASE_URL,
@@ -61,7 +61,7 @@ The same line works for all three; allgood detects which one is calling.
 `createHealthCheck(config)` returns a function that takes a `Request` and resolves to a `Response`. Call it from the route handler:
 
 ```ts
-import { createHealthCheck } from '@joshghent/allgood';
+import { createHealthCheck } from '@piccolecose/allgood';
 
 const healthCheck = createHealthCheck({
   db_connection: process.env.DATABASE_URL,
@@ -118,7 +118,7 @@ Only turn on checks for things the app actually depends on. If the app has no Re
 The database check keeps one single-connection pool per connection string. To close them on shutdown:
 
 ```ts
-import { closeDbClients } from '@joshghent/allgood';
+import { closeDbClients } from '@piccolecose/allgood';
 
 process.on('SIGTERM', async () => {
   await closeDbClients();
