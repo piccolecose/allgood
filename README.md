@@ -20,9 +20,9 @@ pnpm add @piccolecose/allgood
 Next, add a healthcheck route to your app. We have examples below for popular frameworks.
 
 ### Installing with an AI coding agent
-Point your agent at [`llms.txt`](https://raw.githubusercontent.com/joshghent/allgood/main/llms.txt) — it is written for them: the install command, a snippet per framework, every config option and the mistakes to avoid. Something like:
+Point your agent at [`llms.txt`](https://raw.githubusercontent.com/piccolecose/allgood/main/llms.txt) — it is written for them: the install command, a snippet per framework, every config option and the mistakes to avoid. Something like:
 
-> Add a health check to this app using @piccolecose/allgood. Follow https://raw.githubusercontent.com/joshghent/allgood/main/llms.txt
+> Add a health check to this app using @piccolecose/allgood. Follow https://raw.githubusercontent.com/piccolecose/allgood/main/llms.txt
 
 ## Examples
 
