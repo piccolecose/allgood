@@ -12,24 +12,24 @@ Inspired by the [RubyGem of the same name](https://github.com/rameerez/allgood).
 
 ## Install
 ```
-npm i -s @joshghent/allgood
-yarn add @joshghent/allgood
-pnpm add @joshghent/allgood
+npm i -s @piccolecose/allgood
+yarn add @piccolecose/allgood
+pnpm add @piccolecose/allgood
 ```
 
 Next, add a healthcheck route to your app. We have examples below for popular frameworks.
 
 ### Installing with an AI coding agent
-Point your agent at [`llms.txt`](https://raw.githubusercontent.com/joshghent/allgood/main/llms.txt) — it is written for them: the install command, a snippet per framework, every config option and the mistakes to avoid. Something like:
+Point your agent at [`llms.txt`](https://raw.githubusercontent.com/piccolecose/allgood/main/llms.txt) — it is written for them: the install command, a snippet per framework, every config option and the mistakes to avoid. Something like:
 
-> Add a health check to this app using @joshghent/allgood. Follow https://raw.githubusercontent.com/joshghent/allgood/main/llms.txt
+> Add a health check to this app using @piccolecose/allgood. Follow https://raw.githubusercontent.com/piccolecose/allgood/main/llms.txt
 
 ## Examples
 
 ### Next.js (App Router)
 ```ts
 // app/api/healthcheck/route.ts
-import { createHealthCheck } from '@joshghent/allgood';
+import { createHealthCheck } from '@piccolecose/allgood';
 
 export const runtime = 'nodejs'; // not 'edge' — the checks need Node APIs
 export const dynamic = 'force-dynamic'; // never serve a cached result
@@ -49,7 +49,7 @@ The same `createHealthCheck(...)` works as a handler anywhere that passes a stan
 ### Express
 ```js
 import express from "express";
-import { createHealthCheck } from '@joshghent/allgood';
+import { createHealthCheck } from '@piccolecose/allgood';
 
 const app = express();
 
@@ -63,7 +63,8 @@ const healthCheck = createHealthCheck({
     disk_space: true,
     memory_usage: true,
     outbound_internet: true,
-    cpu_usage: true
+    cpu_usage: true,
+    dynamodb: false
   },
 });
 
@@ -77,7 +78,7 @@ app.listen(3000, () => {
 ### Fastify
 ```js
 import fastify from 'fastify'
-import { createHealthCheck } from '@joshghent/allgood';
+import { createHealthCheck } from '@piccolecose/allgood';
 
 const app = fastify()
 
@@ -110,7 +111,7 @@ start()
 ```js
 import { Hono } from 'hono'
 import { serve } from '@hono/node-server'
-import { createHealthCheck } from '@joshghent/allgood';
+import { createHealthCheck } from '@piccolecose/allgood';
 
 const app = new Hono()
 
@@ -133,6 +134,18 @@ serve({
   port: PORT
 })
 ```
+
+### DynamoDB
+```sh
+pnpm add @aws-sdk/client-dynamodb
+```
+```js
+const healthCheck = createHealthCheck({
+  dynamodb_table: process.env.DYNAMODB_TABLE,
+  checks: { dynamodb: true },
+});
+```
+The check runs `DescribeTable`. Region, credentials and endpoint come from the AWS SDK default chain (`AWS_REGION`, `AWS_ENDPOINT_URL_DYNAMODB`, profiles, IAM roles).
 
 ### API
 Allgood will also return a JSON object with healthcheck information for programmatic usage.
@@ -210,7 +223,7 @@ A database or cache that does not answer within 5 seconds fails its check with t
 The database check keeps one single-connection pool per connection string for the life of the process, rather than opening a new one per request. The Redis check opens a connection per check and always closes it. To close the database pools on shutdown:
 
 ```ts
-import { closeDbClients } from '@joshghent/allgood';
+import { closeDbClients } from '@piccolecose/allgood';
 
 process.on('SIGTERM', async () => {
   await closeDbClients();
@@ -230,7 +243,7 @@ Nope, add it anywhere you want.
 ## Development
 ```bash
 pnpm test                     # unit tests, no services needed
-podman compose up -d --wait   # Postgres, MySQL, Redis and Memcached
+podman compose up -d --wait   # Postgres, MySQL, Redis, Memcached and DynamoDB Local
 pnpm test:integration         # real services and real Express, Fastify and Hono servers
 ```
 

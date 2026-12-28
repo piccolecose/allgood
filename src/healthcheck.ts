@@ -3,6 +3,7 @@ import { cacheConnection } from "./checks/cache.js";
 import { cpuCheck } from "./checks/cpu.js";
 import { dbConnection } from "./checks/db.js";
 import { disk } from "./checks/disk.js";
+import { dynamodbCheck } from "./checks/dynamodb.js";
 import { egress } from "./checks/egress.js";
 import { memoryCheck } from "./checks/memory.js";
 import type { CheckRegistry, HealthCheck } from "./checks/types.js";
@@ -16,6 +17,7 @@ const checks: CheckRegistry = {
   cache_connection: cacheConnection,
   db_connection: dbConnection,
   cpu_usage: cpuCheck,
+  dynamodb: dynamodbCheck,
 };
 
 // Readings that describe the host. Anyone can fingerprint the machine from

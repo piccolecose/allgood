@@ -13,14 +13,17 @@ export default {
   coverageReporters: ["text", "json-summary"],
   coverageThreshold: { global: { lines: 75 } },
   extensionsToTreatAsEsm: [".ts"],
+  // hono 5 is ESM-only; let ts-jest compile it to CJS like our own sources.
+  transformIgnorePatterns: ["/node_modules/(?!(?:\\.pnpm/)?hono[@/])"],
   transform: {
-    "^.+\\.tsx?$": [
+    "^.+\\.[tj]sx?$": [
       "ts-jest",
       {
         useESM: true,
         tsconfig: {
           module: "ESNext",
           moduleResolution: "node",
+          allowJs: true,
         },
       },
     ],
