@@ -12,6 +12,9 @@ export interface Config {
   db_connection?: string; // the database connection string
   cache_connection?: string; //redis or memcache
   dynamodb_table?: string; // the DynamoDB table to describe
+  // When set, CPU, memory and disk values are hidden unless the request sends
+  // this value in the x-allgood-secret header. Statuses are always shown.
+  secret?: string;
   checks: {
     db_connection?: boolean;
     db_migrations?: boolean;
