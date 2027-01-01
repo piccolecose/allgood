@@ -78,7 +78,7 @@ importers:
         version: 5.12.10
       hono:
         specifier: ^5.0.3
-        version: 5.0.5
+        version: 5.0.6
       jest:
         specifier: ^30.5.2
         version: 30.5.2(@types/node@26.6.12)(supports-color@8.1.1)(ts-node@10.9.2(@types/node@26.6.12)(typescript@5.9.3))
@@ -1590,8 +1590,8 @@ packages:
     resolution: {integrity: sha512-0hJU9SCPvmMzIBdZFqNPXWa6dqh7WdH0cII9y+CyS8rG3nL48Bclra9HmKhVVUHyPWNH5Y7xDwAB7bfgSjkUMQ==}
     engines: {node: '>= 0.4'}
 
-  hono@5.0.5:
-    resolution: {integrity: sha512-mvf36xYOsOlniL5LK7y1wyFKoF3YjoMDn82/IXNgTsYy9XXkpgr3/sfasrgo+ezNMwFjdS9uTOIjiHvtSztumw==}
+  hono@5.0.6:
+    resolution: {integrity: sha512-1mYlei4WmYX7vg/+hN1Ok4MLmC2U6quQBOG4xBfwVIuAzmfWMckdF8N7oNqRNZrsGLF7iuhMvvxt660gf/C5SQ==}
     engines: {node: '>=22.12.0'}
 
   html-escaper@2.0.2:
@@ -4254,7 +4254,7 @@ snapshots:
     dependencies:
       function-bind: 1.1.2
 
-  hono@5.0.5: {}
+  hono@5.0.6: {}
 
   html-escaper@2.0.2: {}
 
